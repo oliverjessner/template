@@ -207,9 +207,27 @@ Verwende den tatsächlich vorhandenen Pfad. Falls notwendig, ergänze eine kurze
 
 Falls kein MCP existiert, entfällt dieser Abschnitt vollständig.
 
-### L. Feature-Abschnitte
+### L. Library (nur wenn vorhanden)
 
-Nach Install, CLI und MCP folgen die wichtigsten Produktfunktionen als eigene Abschnitte.
+Falls die Anwendung eine öffentlich nutzbare Library oder ein SDK anbietet, füge hinzu:
+
+`## Library`
+
+Schreibe einen kurzen Satz, was sich mit der Library in anderen Anwendungen umsetzen lässt.
+
+Zeige ein minimales, funktionierendes Codebeispiel mit der tatsächlichen öffentlichen API.
+
+Verlinke anschließend:
+
+`See the [Library documentation](docs/library.md) for usage examples and the public API.`
+
+Verwende den tatsächlich vorhandenen Pfad. Falls notwendig, ergänze eine kurze benutzerorientierte Anleitung.
+
+Falls keine öffentlich nutzbare Library existiert, entfällt dieser Abschnitt vollständig.
+
+### M. Feature-Abschnitte
+
+Nach Install, CLI, MCP und LIB folgen die wichtigsten Produktfunktionen als eigene Abschnitte.
 
 Beispiel:
 
@@ -236,7 +254,7 @@ Regeln:
 - Behalte eine sinnvolle Reihenfolge entsprechend dem typischen Nutzerworkflow bei.
 - Die Zahl der Feature-Abschnitte richtet sich nach dem tatsächlichen Funktionsumfang.
 
-### M. Who it is for
+### N. Who it is for
 
 Verwende die Headline:
 
@@ -254,7 +272,7 @@ Passe diese Zielgruppen an die tatsächliche Anwendung an.
 
 Vermeide generische Formulierungen wie "Everyone who wants to be more productive".
 
-### N. Changelog
+### O. Changelog
 
 **Dieser Abschnitt ist verpflichtend und steht unmittelbar vor License.**
 
@@ -270,7 +288,7 @@ Stelle sicher, dass `docs/changelog.md` existiert, und passe die Schreibweise ge
 
 Keine Release-Historie und keine Versionslisten direkt in die README kopieren.
 
-### O. License
+### P. License
 
 Der letzte Abschnitt lautet:
 
