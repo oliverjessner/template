@@ -19,3 +19,16 @@ Die Datei enthält den Arbeitsauftrag, Dateikonventionen, den CLI-Vertrag und di
 Beachte für die Verwendung der Bilder im README außerdem
 [docs/README_GUIDELINES.md](docs/README_GUIDELINES.md).
 Erhalte vorhandene Änderungen und vorhandene Screenshot-Abläufe.
+
+## Nach vollständiger Umsetzung
+
+Sobald Publishing, Screenshot-Skripte und README für die konkrete App vollständig
+umgesetzt sind, lösche diese drei Template-Anleitungen:
+
+- `docs/PUBLISHING.md`
+- `docs/SCREENSHOT_GUIDELINES.md`
+- `docs/README_GUIDELINES.md`
+
+Übertrage weiterhin benötigte app-spezifische Anleitungen vorher in die dauerhafte
+Projektdokumentation. Entferne anschließend die zugehörigen Verweise aus dieser
+`AGENTS.md`, der README und anderen Dateien, damit keine toten Links zurückbleiben.

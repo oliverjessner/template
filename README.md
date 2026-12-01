@@ -25,3 +25,7 @@ Ships with a built-in API. See the API [documentation](/docs/API.md) for resourc
 ## MCP
 
 Ships with a built-in MCP. See the MCP [documentation](/docs/MCP.md) for resources, actions, options, and examples.
+
+## License
+
+[MIT](LICENSE)
