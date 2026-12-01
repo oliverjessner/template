@@ -19,3 +19,8 @@ server/data/db_logos/*
 !server/data/db_logos/.gitkeep
 .qwen
 .playwright-mcp/
+src-tauri/target/
+.release-tmp/
+.publish.lock
+.publish-state.json
+.publish-state.json.tmp

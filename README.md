@@ -2,6 +2,14 @@
 
 personal template repo
 
+## Publishing
+
+Configure the GitHub release, Homebrew cask and cleanup workflow once for the next app. See [Publishing an app](docs/PUBLISHING.md) for setup and commands.
+
+## Screenshot tooling
+
+See the [screenshot script guidelines](docs/SCREENSHOT_GUIDELINES.md) for the agent brief and conventions for reproducible product images.
+
 ## Changelog
 
 You can find the changelog [here](docs/changelog.md)

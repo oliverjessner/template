@@ -7,9 +7,9 @@
         "template": "bin/cli.js",
         "template-mcp": "bin/mcp.js"
     },
-    "homepage": "https://github.com/oliverjessner/fetchary#readme",
+    "homepage": "https://github.com/oliverjessner/template#readme",
     "bugs": {
-        "url": "https://github.com/oliverjessner/fetchary/issues"
+        "url": "https://github.com/oliverjessner/template/issues"
     },
     "author": {
         "name": "oliverjessner",
@@ -17,11 +17,21 @@
     },
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/oliverjessner/fetchary.git"
+        "url": "git+https://github.com/oliverjessner/template.git"
     },
     "type": "commonjs",
     "main": "index.js",
     "scripts": {
-        "test": "echo \"Error: no test specified\" && exit 1"
+        "test": "npm run test:publish",
+        "test:publish": "node --test tests/*.test.mjs",
+        "publish": "node scripts/publish.mjs",
+        "publish:dry-run": "node scripts/publish.mjs --dry-run",
+        "publish:resume": "node scripts/publish.mjs --resume",
+        "publish:brew": "node scripts/publish.mjs --homebrew-only",
+        "clean": "node scripts/cleanup.mjs",
+        "cleanup": "node scripts/cleanup.mjs"
+    },
+    "engines": {
+        "node": ">=22"
     }
 }

@@ -1,0 +1,36 @@
+{
+  "app": {
+    "name": "APP_NAME",
+    "description": "APP_DESCRIPTION",
+    "homepage": "https://github.com/OWNER/REPOSITORY"
+  },
+  "github": {
+    "repository": "OWNER/REPOSITORY",
+    "branch": "main",
+    "tagPrefix": "v"
+  },
+  "build": {
+    "checks": [["npm", "test"]],
+    "command": ["npm", "run", "build"]
+  },
+  "artifacts": [
+    "dist/*{version}*.dmg",
+    "src-tauri/target/release/bundle/dmg/*{version}*.dmg"
+  ],
+  "homebrew": {
+    "repository": "oliverjessner/homebrew-tap",
+    "directory": "../homebrew-tap",
+    "branch": "main",
+    "cask": "APP_SLUG",
+    "app": "APP_NAME.app",
+    "artifact": "*{version}*.dmg",
+    "arch": "arm64",
+    "minimumMacos": null,
+    "binary": null,
+    "zap": []
+  },
+  "cleanup": {
+    "afterPublish": true,
+    "paths": ["dist", "build", "coverage", ".release-tmp", "src-tauri/target"]
+  }
+}
