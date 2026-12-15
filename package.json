@@ -22,7 +22,7 @@
     "type": "commonjs",
     "main": "index.js",
     "scripts": {
-        "postinstall": "npm run sync:design-system",
+        "postinstall": "npm run sync:design-system && node scripts/sync-icons.mjs",
         "dev": "tauri dev",
         "dev:web": "node --watch src/server/server.js",
         "start": "node src/server/server.js",
@@ -66,6 +66,18 @@
         "publish:brew": "node scripts/publish.mjs --homebrew-only"
     },
     "engines": {
-        "node": ">=22"
+        "node": ">=22.12.0"
+    },
+    "dependencies": {
+        "@tauri-apps/api": "2.13.0",
+        "i18next": "27.2.13",
+        "oj-designsystem": "1.0.2",
+        "sqlite3": "6.0.1"
+    },
+    "devDependencies": {
+        "@tauri-apps/cli": "2.13.1"
+    },
+    "allowScripts": {
+        "sqlite3": true
     }
 }

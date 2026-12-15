@@ -1,6 +1,17 @@
 # template
 
-personal template repo
+A desktop starter using Tauri 2, oj-designsystem, sqlite3 and i18next.
+
+## Getting started
+
+Install Node.js 22.12 or later and the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/) for your platform. Run `npm ci` to install the pinned packages, copy local UI assets and generate icons. Use `npm run dev` to launch the desktop window and `npm run test:unit` for the Node tests. Commit both lockfiles when updating dependencies.
+
+- Tauri serves `src/public` directly. Change the product name, window title and identifier in `src-tauri/tauri.conf.json` before shipping a new app.
+- The frontend loads oj-designsystem and i18next locally. German and English strings live in `src/public/assets/js/app.js`. Other locales fall back to English.
+- Use `sqlite3` in the Node backend. The test suite checks the native binding with an in-memory database. The starter does not launch a Node sidecar or create an application database.
+- Replace `src/app-icon.svg` and run `npm run sync:icons` to regenerate the desktop icons.
+
+The shared command list also reserves app-specific entry points. Implement the server, CLI, MCP tools, screenshots and remaining checks when creating an app.
 
 ## Publishing
 
@@ -16,15 +27,15 @@ You can find the changelog [here](docs/changelog.md)
 
 ## CLI
 
-Ships with a built-in CLI. See the CLI [documentation](/docs/CLI.md) for resources, actions, options, and examples.
+See the CLI [documentation](/docs/CLI.md) for resources, actions, options, and examples.
 
 ## API
 
-Ships with a built-in API. See the API [documentation](/docs/API.md) for resources, actions, options, and examples.
+See the API [documentation](/docs/API.md) for resources, actions, options, and examples.
 
 ## MCP
 
-Ships with a built-in MCP. See the MCP [documentation](/docs/MCP.md) for resources, actions, options, and examples.
+See the MCP [documentation](/docs/MCP.md) for resources, actions, options, and examples.
 
 ## License
 

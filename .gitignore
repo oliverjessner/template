@@ -24,3 +24,8 @@ src-tauri/target/
 .publish.lock
 .publish-state.json
 .publish-state.json.tmp
+src/public/vendor/
+src-tauri/icons/
+src-tauri/gen/
+*.sqlite-shm
+*.sqlite-wal
