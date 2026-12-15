@@ -71,7 +71,7 @@
     "dependencies": {
         "@tauri-apps/api": "2.13.0",
         "i18next": "27.2.13",
-        "oj-designsystem": "1.0.2",
+        "oj-designsystem": "*",
         "sqlite3": "6.0.1"
     },
     "devDependencies": {
