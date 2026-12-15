@@ -2,7 +2,7 @@
 
 Erstelle für die jeweilige App einen reproduzierbaren Screenshot-Ablauf für README, GitHub und Produktseiten. Verwende die echte Oberfläche und vorhandene Projektkonventionen. Implementiere bei einem entsprechenden Auftrag das vollständige Skript, seine benötigten Daten und die Dokumentation.
 
-Diese Datei ist eine Anleitung für spätere Agents. Im Template existieren noch keine App-Oberfläche und kein `npm run screenshots`.
+Diese Datei ist eine Anleitung für spätere Agents. Das Template enthält eine minimale Tauri-2-Begrüßungsansicht und reservierte npm-Scripts für Screenshots. `scripts/screenshots.mjs`, passende Motive und ein Capture-Ablauf sind noch nicht implementiert.
 
 ## 1. Projekt kurz prüfen
 
@@ -34,7 +34,7 @@ Die Endung `.mjs` funktioniert unabhängig vom CommonJS-/ESM-Modus des App-Paket
 
 **Die aktuelle `.gitignore` enthält `screenshots/` ohne führenden Slash. Dadurch sind auch gleichnamige Unterordner ignoriert.** Lege finale Bilder und versionierte Fixtures nicht in einem solchen Ordner ab. Prüfe den tatsächlichen Git-Ignore-Status, bevor du neue README-Bilder als veröffentlichbar meldest.
 
-Ergänze nach der Implementierung dieses npm-Script:
+Das npm-Script ist bereits reserviert. Implementiere die referenzierte Datei und halte den Einstieg konsistent:
 
 ```json
 "screenshots": "node scripts/screenshots.mjs"

@@ -2,13 +2,13 @@
 
 This template provides a local publishing command for a macOS app: build and check the app, commit and push its source, publish a GitHub release using the latest changelog entry, update the Homebrew cask and install table, then remove generated output.
 
-The template does not contain an app or a build command yet. Connect the next app's build once, fill in `publish.config.json`, and maintain its version and changelog for subsequent releases. The publisher does not implement Electron/Tauri packaging, signing or notarization; your build command must produce the final distributable.
+The template contains a minimal Tauri 2 desktop window and an `npm run build` command using `tauri build`. Configure the real app's identity, packaging and `publish.config.json`, then maintain its version and changelog for subsequent releases. The publisher delegates packaging to that build command; signing, notarization and a distributable for the intended platform still need app-specific configuration.
 
 ## Set up the next app
 
-1. Use Node.js 22 or newer and install the app's build dependencies. Install Git, GitHub CLI (`gh`) and Homebrew (`brew`) on the publishing Mac.
+1. Use Node.js 22.12 or newer and install the app's build dependencies and [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/). Install Git, GitHub CLI (`gh`) and Homebrew (`brew`) on the publishing Mac.
 2. Set the app's name and repository metadata in `package.json`, and replace every placeholder in `publish.config.json`.
-3. Add the app's `npm run build` implementation, or change `build.command`. Extend `build.checks` with the app's real tests and validation. The template's default `npm test` checks publishing tooling only.
+3. Adapt the existing `npm run build` to produce the real app's distributable, or change `build.command`. Extend `build.checks` with the app's real tests and validation. The default `npm test` includes publishing/cleanup and starter-stack Node tests, then Rust tests. Other reserved check commands still require app-specific scripts or development dependencies; their npm entries alone do not prove they work.
 4. Have an existing GitHub app repository and a separate local Homebrew tap checkout. Both must be on their configured branches, normally `main`, with `origin` fetch and push URLs pointing to the configured GitHub repositories. The tap needs an existing remote branch. The app must not be behind or diverged; finish any merge/rebase first. Configure a Git identity and permission to commit and push directly to both branches and create releases.
 5. Authenticate GitHub CLI and Git, then preview the release before publishing:
 

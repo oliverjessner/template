@@ -2,6 +2,17 @@
 
 A desktop starter using Tauri 2, oj-designsystem, sqlite3 and i18next.
 
+## Bootstrapping with Codex
+
+Keep [AGENTS.md](AGENTS.md) at the root of each new app repository, together with
+its referenced guides. Start a new Codex session in that repository so it discovers
+the app's instructions. The guide requires Tauri 2, multilingual UI through
+i18next and oj-designsystem, and distinguishes implemented starter code from
+reserved commands that the app still needs to complete.
+
+For UI examples, check the [live OJ Storybook](https://oliverjessner.at/designsystem/).
+Use the documentation shipped with the installed package for version-specific APIs.
+
 ## Getting started
 
 Install Node.js 22.12 or later and the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/) for your platform. Run `npm ci` to install the pinned packages, copy local UI assets and generate icons. Use `npm run dev` to launch the desktop window and `npm run test:unit` for the Node tests. Commit both lockfiles when updating dependencies.
