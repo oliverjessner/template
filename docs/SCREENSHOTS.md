@@ -38,3 +38,16 @@ Review the final images at full size for clipping, missing icons and private
 information before using them. Browser captures only show the web interface.
 Test the native desktop build separately. When changing the app, update the
 shot definitions and readiness checks along with the [CLI tests](../tests/screenshots.test.mjs).
+
+## Starter examples
+
+These reference images are kept outside the desktop bundle. Generate new captures
+in the product output folder when you change the app identity or views.
+
+### Overview
+
+![The starter in light mode with its version, active language and current theme](examples/overview.webp)
+
+### Settings
+
+![The starter in dark mode with system appearance selected, language options and the About button](examples/settings.webp)
