@@ -49,10 +49,7 @@ function fixture() {
 }
 
 test('release notes contain only the latest matching changelog entry', () => {
-    const result = extractChangelog(
-        '# 1.2.3\n\n### Added\n\n- Export images.\n\n# 1.2.2\n\n- Old change.\n',
-        version,
-    );
+    const result = extractChangelog('# 1.2.3\n\n### Added\n\n- Export images.\n\n# 1.2.2\n\n- Old change.\n', version);
     assert.match(result.heading, /1\.2\.3/);
     assert.equal(result.body.trim(), '### Added\n\n- Export images.');
     assert.doesNotMatch(result.body, /Old change/);
@@ -61,7 +58,7 @@ test('release notes contain only the latest matching changelog entry', () => {
 test('changelog accepts version links, dates and fenced heading examples', () => {
     const result = extractChangelog(
         '# Changelog\n\n## [1.2.3] - 2026-12-01\n\n### Fixed\n\n```md\n# 9.9.9\n```\n\n- Current change.\n\n## [1.2.2] - 2026-11-30\n\n- Old change.\n',
-        version,
+        version
     );
     assert.match(result.heading, /1\.2\.3/);
     assert.match(result.body, /# 9\.9\.9/);
@@ -72,7 +69,7 @@ test('changelog accepts version links, dates and fenced heading examples', () =>
 test('changelog refuses an older matching entry below a newer version', () => {
     assert.throws(
         () => extractChangelog('# 1.2.4\n\n- Newer.\n\n# 1.2.3\n\n- Older.\n', version),
-        /changelog|version|latest|first/i,
+        /changelog|version|latest|first/i
     );
 });
 
@@ -80,7 +77,7 @@ test('changelog refuses empty notes and an unreleased top section', () => {
     assert.throws(() => extractChangelog('# 1.2.3\n\n# 1.2.2\n\n- Older.\n', version), /changelog|empty|notes|body/i);
     assert.throws(
         () => extractChangelog('# Changelog\n\n## Unreleased\n\n- Pending.\n\n## 1.2.3\n\n- Older.\n', version),
-        /changelog|version|unreleased|latest|first/i,
+        /changelog|version|unreleased|latest|first/i
     );
 });
 
@@ -125,14 +122,16 @@ test('cask includes optional binary, minimum macOS and zap values', () => {
 });
 
 test('tap README adds the installation row without changing unrelated content', () => {
-    const readme = '# Tools\n\nIntro stays.\n\n## Installable Packages\n\n'
-        + '| Package | Type | Description | Install |\n'
-        + '| --- | --- | --- | --- |\n'
-        + '| `other` | Cask | Other application | `brew install --cask test-owner/tap/other` |\n\n'
-        + '## Development\n\nDevelopment stays.\n';
+    const readme =
+        '# Tools\n\nIntro stays.\n\n## Installable Packages\n\n' +
+        '| Package | Type | Description | Install |\n' +
+        '| --- | --- | --- | --- |\n' +
+        '| `other` | Cask | Other application | `brew install --cask test-owner/tap/other` |\n\n' +
+        '## Development\n\nDevelopment stays.\n';
     const config = fixture();
     const updated = updateTapReadme(readme, config);
-    const row = '| `example-app` | Cask | Local-first example application | `brew install --cask test-owner/tap/example-app` |';
+    const row =
+        '| `example-app` | Cask | Local-first example application | `brew install --cask test-owner/tap/example-app` |';
     assert.ok(updated.includes(row));
     assert.ok(updated.includes('| `other` | Cask | Other application | `brew install --cask test-owner/tap/other` |'));
     assert.ok(updated.includes('Intro stays.'));
@@ -142,10 +141,11 @@ test('tap README adds the installation row without changing unrelated content', 
 
 test('tap README updates an existing row and supports an empty README', () => {
     const config = fixture();
-    const readme = '# Tools\n\n## Installable Packages\n\n'
-        + '| Package | Type | Description | Install |\n'
-        + '| --- | --- | --- | --- |\n'
-        + '| `example-app` | Cask | Old description | `old command` |\n';
+    const readme =
+        '# Tools\n\n## Installable Packages\n\n' +
+        '| Package | Type | Description | Install |\n' +
+        '| --- | --- | --- | --- |\n' +
+        '| `example-app` | Cask | Old description | `old command` |\n';
     const updated = updateTapReadme(readme, config);
     assert.doesNotMatch(updated, /Old description|old command/);
     assert.equal(updated.split('\n').filter(line => line.startsWith('| `example-app` |')).length, 1);
@@ -183,7 +183,10 @@ test('artifact selection refuses missing, empty and symlinked assets', async t =
     await rm(filename);
     await writeFile(path.join(root, 'outside.dmg'), 'should not upload');
     await symlink(path.join(root, 'outside.dmg'), filename);
-    await assert.rejects(async () => resolveArtifacts(root, fixture().artifacts, version), /symlink|symbolic|artifact/i);
+    await assert.rejects(
+        async () => resolveArtifacts(root, fixture().artifacts, version),
+        /symlink|symbolic|artifact/i
+    );
 });
 
 test('artifact selection deduplicates patterns and refuses ambiguous upload names', async t => {
@@ -197,7 +200,7 @@ test('artifact selection deduplicates patterns and refuses ambiguous upload name
     await writeFile(path.join(root, 'build', 'Example_1.2.3.dmg'), 'different build');
     await assert.rejects(
         async () => resolveArtifacts(root, ['dist/*{version}*.dmg', 'build/*{version}*.dmg'], version),
-        /ambiguous|duplicate|filename/i,
+        /ambiguous|duplicate|filename/i
     );
 });
 
@@ -208,13 +211,27 @@ test('a completed release configuration is accepted', () => {
 
 test('configuration refuses placeholders and ambiguous command strings', () => {
     for (const change of [
-        config => { config.app.name = 'YOUR_APP_NAME'; },
-        config => { config.github.repository = 'https://github.com/test-owner/test-app'; },
-        config => { config.homebrew.repository = 'owner/repo/extra'; },
-        config => { config.build.command = []; },
-        config => { config.build.command = 'npm run build'; },
-        config => { config.build.checks = [[]]; },
-        config => { config.artifacts = ['dist/*.dmg']; },
+        config => {
+            config.app.name = 'YOUR_APP_NAME';
+        },
+        config => {
+            config.github.repository = 'https://github.com/test-owner/test-app';
+        },
+        config => {
+            config.homebrew.repository = 'owner/repo/extra';
+        },
+        config => {
+            config.build.command = [];
+        },
+        config => {
+            config.build.command = 'npm run build';
+        },
+        config => {
+            config.build.checks = [[]];
+        },
+        config => {
+            config.artifacts = ['dist/*.dmg'];
+        },
     ]) {
         const config = fixture();
         change(config);
@@ -224,17 +241,39 @@ test('configuration refuses placeholders and ambiguous command strings', () => {
 
 test('configuration refuses unsafe paths, metadata and unsupported release versions', () => {
     for (const change of [
-        config => { config.app.homepage = 'http://example.com'; },
-        config => { config.app.name = 'Example\nApp'; },
-        config => { config.github.branch = '../other'; },
-        config => { config.build.checks = []; },
-        config => { config.artifacts = ['../dist/*{version}*.dmg']; },
-        config => { config.artifacts = ['*/app-{version}.dmg']; },
-        config => { config.homebrew.cask = 'Example App'; },
-        config => { config.homebrew.app = '../Example App.app'; },
-        config => { config.homebrew.arch = 'anything'; },
-        config => { config.homebrew.binary = { source: '../example', target: 'example' }; },
-        config => { config.homebrew.zap = ['~/Library/*']; },
+        config => {
+            config.app.homepage = 'http://example.com';
+        },
+        config => {
+            config.app.name = 'Example\nApp';
+        },
+        config => {
+            config.github.branch = '../other';
+        },
+        config => {
+            config.build.checks = [];
+        },
+        config => {
+            config.artifacts = ['../dist/*{version}*.dmg'];
+        },
+        config => {
+            config.artifacts = ['*/app-{version}.dmg'];
+        },
+        config => {
+            config.homebrew.cask = 'Example App';
+        },
+        config => {
+            config.homebrew.app = '../Example App.app';
+        },
+        config => {
+            config.homebrew.arch = 'anything';
+        },
+        config => {
+            config.homebrew.binary = { source: '../example', target: 'example' };
+        },
+        config => {
+            config.homebrew.zap = ['~/Library/*'];
+        },
     ]) {
         const config = fixture();
         change(config);

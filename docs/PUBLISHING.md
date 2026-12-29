@@ -6,9 +6,9 @@ The template contains a minimal Tauri 2 desktop window and an `npm run build` co
 
 ## Set up the next app
 
-1. Use Node.js 22.12 or newer and install the app's build dependencies and [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/). Install Git, GitHub CLI (`gh`) and Homebrew (`brew`) on the publishing Mac.
-2. Set the app's name and repository metadata in `package.json`, and replace every placeholder in `publish.config.json`.
-3. Adapt the existing `npm run build` to produce the real app's distributable, or change `build.command`. Extend `build.checks` with the app's real tests and validation. The default `npm test` includes publishing/cleanup and starter-stack Node tests, then Rust tests. Other reserved check commands still require app-specific scripts or development dependencies; their npm entries alone do not prove they work.
+1. Use the Node.js 26 version pinned in `.node-version` and install the app's build dependencies and [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/). Install Git, GitHub CLI (`gh`) and Homebrew (`brew`) on the publishing Mac.
+2. Run [bootstrap](DEVELOPMENT.md) in a fresh copy. Review the generated repository, cask, bundle name and application description in `publish.config.json`.
+3. Adapt the existing `npm run build` to produce the real app's distributable, or change `build.command`. Extend `build.checks` with the app's real tests and validation. The default `npm test` includes publishing/cleanup and starter-stack Node tests, then Rust tests. Use `npm run check` for the full check including Playwright after installing its browsers.
 4. Have an existing GitHub app repository and a separate local Homebrew tap checkout. Both must be on their configured branches, normally `main`, with `origin` fetch and push URLs pointing to the configured GitHub repositories. The tap needs an existing remote branch. The app must not be behind or diverged; finish any merge/rebase first. Configure a Git identity and permission to commit and push directly to both branches and create releases.
 5. Authenticate GitHub CLI and Git, then preview the release before publishing:
 
@@ -30,20 +30,20 @@ Keep `Casks/<cask>.rb` and `README.md` in the tap free of pending edits before p
 
 All release settings live in [`publish.config.json`](../publish.config.json).
 
-| Setting | Fill in |
-| --- | --- |
-| `app.name`, `app.description`, `app.homepage` | Display name, short Homebrew description, HTTPS homepage. |
-| `github.repository`, `github.branch`, `github.tagPrefix` | `owner/repo`, publishing branch, and usually `v`. |
-| `build.checks` | Non-empty array of check command arrays, executed in order. |
-| `build.command` | Command array producing the final app archive, such as `["npm", "run", "build"]`. |
-| `artifacts` | Paths relative to the app checkout containing `{version}`. Only filename `*` wildcards are supported. Keep the output paths your build uses. |
-| `homebrew.repository`, `homebrew.directory`, `homebrew.branch` | Tap repository, separate checkout path, and publishing branch. |
-| `homebrew.cask`, `homebrew.app` | Lowercase cask token such as `my-app`, and the archive's bundle name such as `MyApp.app`. |
-| `homebrew.artifact` | Filename pattern containing `{version}` that selects exactly one uploaded app archive. |
-| `homebrew.arch` | `arm64` by default; `intel` or `null` for another appropriate artifact. |
-| `homebrew.minimumMacos` | Optional Homebrew macOS symbol such as `ventura`, without `:`; `null` leaves it unspecified. |
-| `homebrew.binary`, `homebrew.zap` | Optional bundled CLI link and explicit app-owned paths for Homebrew's zap operation. |
-| `cleanup.afterPublish`, `cleanup.paths` | Whether successful publishing removes output, and which permitted generated directories it removes. |
+| Setting                                                        | Fill in                                                                                                                                      |
+| -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `app.name`, `app.description`, `app.homepage`                  | Display name, short Homebrew description, HTTPS homepage.                                                                                    |
+| `github.repository`, `github.branch`, `github.tagPrefix`       | `owner/repo`, publishing branch, and usually `v`.                                                                                            |
+| `build.checks`                                                 | Non-empty array of check command arrays, executed in order.                                                                                  |
+| `build.command`                                                | Command array producing the final app archive, such as `["npm", "run", "build"]`.                                                            |
+| `artifacts`                                                    | Paths relative to the app checkout containing `{version}`. Only filename `*` wildcards are supported. Keep the output paths your build uses. |
+| `homebrew.repository`, `homebrew.directory`, `homebrew.branch` | Tap repository, separate checkout path, and publishing branch.                                                                               |
+| `homebrew.cask`, `homebrew.app`                                | Lowercase cask token such as `my-app`, and the archive's bundle name such as `MyApp.app`.                                                    |
+| `homebrew.artifact`                                            | Filename pattern containing `{version}` that selects exactly one uploaded app archive.                                                       |
+| `homebrew.arch`                                                | `arm64` by default; `intel` or `null` for another appropriate artifact.                                                                      |
+| `homebrew.minimumMacos`                                        | Optional Homebrew macOS symbol such as `ventura`, without `:`; `null` leaves it unspecified.                                                 |
+| `homebrew.binary`, `homebrew.zap`                              | Optional bundled CLI link and explicit app-owned paths for Homebrew's zap operation.                                                         |
+| `cleanup.afterPublish`, `cleanup.paths`                        | Whether successful publishing removes output, and which permitted generated directories it removes.                                          |
 
 Commands are executable/argument arrays, not shell strings. Put multi-step packaging in the app's build script. That script must also keep any Tauri/Cargo or other platform version metadata aligned with `package.json`.
 
@@ -62,7 +62,7 @@ Leave `binary` as `null` if there is no CLI. Leave `zap` as `[]`, or add explici
 
 ## Prepare each version
 
-Set a stable `x.y.z` version in `package.json` and place that version first in `docs/changelog.md`, with a non-empty entry:
+Set a stable `x.y.z` version in `package.json`, run `npm run sync:version` and place that version first in `docs/changelog.md`, with a non-empty entry:
 
 ```markdown
 # 1.2.3

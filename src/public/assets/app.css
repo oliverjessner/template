@@ -1,0 +1,82 @@
+:root {
+    --oj-accent: #54e1bf;
+}
+
+:root[data-oj-theme='light'] {
+    --oj-accent: #00765f;
+}
+
+body {
+    display: flex;
+    height: 100dvh;
+    margin: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
+}
+
+main {
+    flex: 1;
+    min-width: 0;
+    padding: clamp(1rem, 4vw, 3rem);
+    overflow: auto;
+    overscroll-behavior: contain;
+    align-content: safe center;
+}
+
+#overview:not([hidden]) {
+    display: grid;
+    gap: var(--oj-space-4);
+    max-width: 44.5rem;
+    margin-inline: auto;
+    overflow-wrap: anywhere;
+}
+
+#overview header,
+.identity,
+.preferences > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--oj-space-4);
+    flex-wrap: wrap;
+}
+
+.identity {
+    --oj-gap: var(--oj-space-2);
+    padding: clamp(1.25rem, 4vw, 2.5rem);
+    background:
+        linear-gradient(110deg, var(--oj-surface) 35%, transparent),
+        radial-gradient(var(--oj-accent-border) 1px, transparent 1px) center / 15px 15px,
+        var(--oj-accent-subtle);
+}
+
+.preferences,
+.preferences dd {
+    margin: 0;
+}
+
+.preferences > div {
+    padding-block: var(--oj-space-3);
+}
+
+.preferences > div + div {
+    border-top: 1px solid var(--oj-border-subtle);
+}
+
+.preferences dt {
+    display: flex;
+    align-items: center;
+    gap: var(--oj-space-3);
+    color: var(--oj-text-muted);
+}
+
+@media (width < 36rem) {
+    body {
+        --oj-sidebar-width: min(45vw, 12rem);
+    }
+
+    .identity img {
+        width: 3rem;
+        height: 3rem;
+    }
+}

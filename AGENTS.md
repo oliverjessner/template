@@ -1,7 +1,7 @@
 # Hinweise für Agents
 
 Dieses Repository ist ein **Tauri-2-Desktop-Starter mit Vanilla-HTML/CSS/JavaScript,
-oj-designsystem, i18next und sqlite3**. Verwende diesen Stack beim Bootstrappen
+oli-designsystem, i18next und @vscode/sqlite3**. Verwende diesen Stack beim Bootstrappen
 einer neuen App weiter und implementiere die beauftragten Funktionen vollständig.
 
 ## Einstieg beim Bootstrappen
@@ -30,13 +30,14 @@ einer neuen App weiter und implementiere die beauftragten Funktionen vollständi
   Tauri-2-Capabilities. Registrierte App-Kommandos sind dadurch nicht automatisch
   pro Fenster eingeschränkt; setze eine benötigte Command-ACL ausdrücklich um.
   Erweitere die CSP nur für tatsächlich benötigte Quellen.
-- Die WebView hat keine Node-Runtime. `sqlite3` ist ein natives Node-Modul und
+- Die WebView hat keine Node-Runtime. `@vscode/sqlite3` ist ein natives Node-Modul und
   gehört in einen Node-Backend-Prozess, nicht in Browser-Imports. Das Template
   enthält noch keinen laufenden Node-Sidecar und keine App-Datenbank. Wenn die App
   einen solchen Backend-Prozess benötigt, implementiere dessen Start,
   Bereitschaft, Beenden, Datenpfade und Auslieferung vollständig.
-- Ersetze Template-Namen, Paket-/CLI-Namen, Repository-URLs, Bundle-Identifier,
-  Fenstertitel und Icon durch die echte App-Identität. Halte `package.json`,
+- Nutze einmal in der neuen Kopie `npm run bootstrap -- --name "My App" --repo owner/MyApp`
+  gemäß [Entwicklungsanleitung](docs/DEVELOPMENT.md). Prüfe Paket-/CLI-Namen, Repository-URLs, Bundle-Identifier,
+  Fenstertitel und ersetze das Starter-Icon. Halte `package.json`,
   `src-tauri/Cargo.toml`, Lockfiles, Changelog und Release-Konfiguration konsistent;
   die Tauri-Konfiguration liest ihre Version bereits aus `package.json`.
 
@@ -46,7 +47,7 @@ einer neuen App weiter und implementiere die beauftragten Funktionen vollständi
   Englisch (`en`), mit Englisch als Fallback. Weitere Sprachen kommen als
   vollständige Ressourcen hinzu, nicht als zweite Übersetzungslogik.
 - Der Starter initialisiert i18next in `src/public/assets/js/app.js` und enthält
-  dort ein minimales DE/EN-Beispiel. Gliedere die Ressourcen beim Ausbau in eine
+  dort die Ressourcen für die Startansicht und die Einstellungen. Gliedere die Ressourcen beim Ausbau in eine
   zentrale, zur App passende Modul-/Namespace-Struktur aus und liefere sie lokal mit.
 - Übersetze sämtliche Benutzertexte: Navigation, Einstellungen, Buttons, Dialoge,
   Platzhalter, Status-/Fehlermeldungen, Leerzustände, Tooltips, zugängliche
@@ -64,13 +65,13 @@ einer neuen App weiter und implementiere die beauftragten Funktionen vollständi
   Übersetze Meldungen aus Backend-Fehlercodes in der UI, statt lokalisierte Texte
   als technische Zustandswerte zu speichern.
 
-## UI mit oj-designsystem
+## UI mit oli-designsystem
 
-- **oj-designsystem ist die verbindliche UI-Basis.** Verwende vorhandene
+- **oli-designsystem ist die verbindliche UI-Basis.** Verwende vorhandene
   Komponenten, Tokens, Themes, lokale Fonts und Icons; ergänze app-eigenes Layout
   und Fachlogik, statt ein zweites Komponenten- oder Designsystem aufzubauen.
-- Prüfe die installierte Version mit `npm ls oj-designsystem`. Lies danach die
-  mit dieser Version ausgelieferte `node_modules/oj-designsystem/docs/AI-AGENTS.md`
+- Prüfe die installierte Version mit `npm ls oli-designsystem`. Lies danach die
+  mit dieser Version ausgelieferte `node_modules/oli-designsystem/docs/AI-AGENTS.md`
   sowie `COMPONENTS.md`, `JS-API.md` und `THEMING.md` im selben Paketverzeichnis. Verwende nur
   dessen öffentliche APIs; die Maintainer-`AGENTS.md` des Bibliotheks-Repositories
   ist keine Integrationsanleitung für die App.
@@ -80,7 +81,7 @@ einer neuen App weiter und implementiere die beauftragten Funktionen vollständi
   Version kann von der installierten Paketversion abweichen; für API und Markup
   sind die zur installierten Version gehörenden Dokumente maßgeblich.
 - `npm ci` synchronisiert über `postinstall` die UI-Assets und Lizenzen nach
-  `src/public/vendor/`. Der Einstieg bindet `vendor/oj-designsystem/styles.css`
+  `src/public/vendor/`. Der Einstieg bindet `vendor/oli-designsystem/styles.css`
   und die lokalen ESM-Dateien ein. Behalte lokale Assets und Lizenzhinweise bei;
   ändere die Abhängigkeit oder den Sync, nicht generierte Vendor-Dateien.
 - Verwende `oj-app`, `oj-site` oder `oj-root` am UI-Root und Tokens wie
@@ -99,12 +100,15 @@ einer neuen App weiter und implementiere die beauftragten Funktionen vollständi
 
 ## Fertigstellung und Ausführung
 
-- Die Begrüßungsansicht ist nur der Starter. Implementiere echte Datenflüsse,
-  Lade-/Leer-/Fehlerzustände und Persistenz entsprechend dem App-Auftrag; prüfe
-  beide Sprachen, Sprachwechsel, Themes und das tatsächliche Desktop-Verhalten.
-- Einige npm-Scripts reservieren noch nicht implementierte App-Werkzeuge oder
-  fehlende Entwicklungsabhängigkeiten. Prüfe Skriptdateien und Werkzeuge, bevor
-  du einen Befehl als funktionsfähig dokumentierst; passe sie für die konkrete App an.
+- Übersicht und Einstellungen bilden den Starter. Nutze die gemeinsame
+  Settings-Komponente des Designsystems und prüfe beide Sprachen, Sprachwechsel,
+  Themes und das tatsächliche Desktop-Verhalten der App.
+- Die Webvorschau, CLI und der lesende MCP-Server teilen sich den Dienst
+  `src/server/services/app-info.js`. Ergänze fachliche Aktionen im passenden
+  Backend und prüfe sie mit Tests. Die Webvorschau startet keinen Sidecar.
+- Beachte die Toolchain in `.node-version` und `rust-toolchain.toml`.
+  [Entwicklungsanleitung](docs/DEVELOPMENT.md) und
+  [Screenshot-Ablauf](docs/SCREENSHOTS.md) enthalten die gemeinsamen Befehle.
 - Der User startet Befehle und Prozesse normalerweise selbst. Führe Installationen,
   Builds, Tests und App-Starts nur im Rahmen eines ausdrücklichen
   Ausführungsauftrags aus; andernfalls liefere die passenden Befehle. Erhalte
@@ -146,5 +150,5 @@ umgesetzt sind, lösche diese drei Template-Anleitungen:
 Übertrage weiterhin benötigte app-spezifische Anleitungen vorher in die dauerhafte
 Projektdokumentation. Entferne anschließend die zugehörigen Verweise aus dieser
 `AGENTS.md`, der README und anderen Dateien, damit keine toten Links zurückbleiben.
-Die dauerhaften Bootstrap-, Tauri-, i18next- und oj-designsystem-Vorgaben in dieser
+Die dauerhaften Bootstrap-, Tauri-, i18next- und oli-designsystem-Vorgaben in dieser
 `AGENTS.md` werden dabei nicht entfernt.

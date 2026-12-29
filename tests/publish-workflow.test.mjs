@@ -135,25 +135,45 @@ function makeFixture(t, failures = {}) {
         PUBLISH_FIXTURE_FAIL_CHECK: failures.checks ? '1' : '',
         PUBLISH_FIXTURE_FAIL_BUILD: failures.build ? '1' : '',
     };
-    const git = (cwd, args) => execFileSync(realGit, args, {
-        cwd, env, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], timeout: 15_000,
-    }).trim();
+    const git = (cwd, args) =>
+        execFileSync(realGit, args, {
+            cwd,
+            env,
+            encoding: 'utf8',
+            stdio: ['ignore', 'pipe', 'pipe'],
+            timeout: 15_000,
+        }).trim();
     fs.cpSync(path.join(project, 'scripts'), path.join(app, 'scripts'), { recursive: true });
     fs.mkdirSync(path.join(app, 'docs'));
     fs.writeFileSync(path.join(app, 'docs/changelog.md'), `# ${version}\n\n${notes}\n\n# 1.2.2\n\n- Old release.\n`);
-    fs.writeFileSync(path.join(app, '.gitignore'), 'dist/\n.publish-state.json\n.publish-state.json.tmp\n.publish.lock\n');
+    fs.writeFileSync(
+        path.join(app, '.gitignore'),
+        'dist/\n.publish-state.json\n.publish-state.json.tmp\n.publish.lock\n'
+    );
     fs.writeFileSync(path.join(tap, '.gitignore'), '.publish.lock\n');
-    fs.writeFileSync(path.join(app, 'package.json'), JSON.stringify({
-        name: 'test-app', version, type: 'module', scripts: {},
-    }));
-    const marker = label => `require('node:fs').appendFileSync(require('node:path').join(process.env.PUBLISH_FIXTURE_ROOT, '${label}.log'), 'ran\\n'); `
-        + `if(process.env.PUBLISH_FIXTURE_FAIL_CHECK){console.error('simulated check failure');process.exit(17);}`;
-    const build = `const fs=require('node:fs'); const path=require('node:path'); `
-        + `fs.appendFileSync(path.join(process.env.PUBLISH_FIXTURE_ROOT,'build.log'),'ran\\n'); `
-        + `if(process.env.PUBLISH_FIXTURE_FAIL_BUILD){console.error('simulated build failure');process.exit(18);} `
-        + `fs.mkdirSync('dist',{recursive:true}); fs.writeFileSync('dist/${artifactName}',${JSON.stringify(artifactContents)});`;
+    fs.writeFileSync(
+        path.join(app, 'package.json'),
+        JSON.stringify({
+            name: 'test-app',
+            version,
+            type: 'module',
+            scripts: {},
+        })
+    );
+    const marker = label =>
+        `require('node:fs').appendFileSync(require('node:path').join(process.env.PUBLISH_FIXTURE_ROOT, '${label}.log'), 'ran\\n'); ` +
+        `if(process.env.PUBLISH_FIXTURE_FAIL_CHECK){console.error('simulated check failure');process.exit(17);}`;
+    const build =
+        `const fs=require('node:fs'); const path=require('node:path'); ` +
+        `fs.appendFileSync(path.join(process.env.PUBLISH_FIXTURE_ROOT,'build.log'),'ran\\n'); ` +
+        `if(process.env.PUBLISH_FIXTURE_FAIL_BUILD){console.error('simulated build failure');process.exit(18);} ` +
+        `fs.mkdirSync('dist',{recursive:true}); fs.writeFileSync('dist/${artifactName}',${JSON.stringify(artifactContents)});`;
     const config = {
-        app: { name: 'Example App', description: 'Fixture desktop app', homepage: 'https://github.com/test-owner/test-app' },
+        app: {
+            name: 'Example App',
+            description: 'Fixture desktop app',
+            homepage: 'https://github.com/test-owner/test-app',
+        },
         github: { repository: 'test-owner/test-app', branch: 'main', tagPrefix: 'v' },
         build: {
             checks: [[process.execPath, '--input-type=commonjs', '-e', marker('checks')]],
@@ -161,17 +181,27 @@ function makeFixture(t, failures = {}) {
         },
         artifacts: ['dist/*{version}*.dmg'],
         homebrew: {
-            repository: 'test-owner/homebrew-tap', directory: '../homebrew-tap', branch: 'main',
-            cask: 'example-app', app: 'Example App.app', artifact: '*{version}*.dmg',
-            arch: 'arm64', minimumMacos: null, binary: null, zap: [],
+            repository: 'test-owner/homebrew-tap',
+            directory: '../homebrew-tap',
+            branch: 'main',
+            cask: 'example-app',
+            app: 'Example App.app',
+            artifact: '*{version}*.dmg',
+            arch: 'arm64',
+            minimumMacos: null,
+            binary: null,
+            zap: [],
         },
         cleanup: { paths: ['dist'], afterPublish: true },
     };
     fs.writeFileSync(path.join(app, 'publish.config.json'), JSON.stringify(config, null, 2));
     fs.writeFileSync(path.join(app, 'README.md'), '# Original app\n');
-    fs.writeFileSync(path.join(tap, 'README.md'), '# Test tap\n\n## Installable Packages\n\n'
-        + '| Package | Type | Description | Install |\n| --- | --- | --- | --- |\n'
-        + '| `other` | Cask | Keep this app | `brew install --cask test-owner/tap/other` |\n');
+    fs.writeFileSync(
+        path.join(tap, 'README.md'),
+        '# Test tap\n\n## Installable Packages\n\n' +
+            '| Package | Type | Description | Install |\n| --- | --- | --- | --- |\n' +
+            '| `other` | Cask | Keep this app | `brew install --cask test-owner/tap/other` |\n'
+    );
     const initialize = (directory, remote) => {
         git(base, ['init', '--bare', remote]);
         git(directory, ['init', '-b', 'main']);
@@ -192,21 +222,46 @@ function makeFixture(t, failures = {}) {
     fs.writeFileSync(path.join(app, 'README.md'), '# Ready for release\n');
     fs.writeFileSync(path.join(tap, 'unrelated.md'), 'Do not publish this tap edit.\n');
     git(tap, ['add', 'unrelated.md']);
-    fs.writeFileSync(path.join(base, 'service.json'), JSON.stringify({
-        release: null, failUpload: failures.upload ?? 0, failTapPush: failures.tapPush ?? 0,
-        failStyle: failures.style ?? 0, appRemoteRepository: failures.remoteMismatch ? 'wrong-owner/unrelated-app' : null,
-    }));
+    fs.writeFileSync(
+        path.join(base, 'service.json'),
+        JSON.stringify({
+            release: null,
+            failUpload: failures.upload ?? 0,
+            failTapPush: failures.tapPush ?? 0,
+            failStyle: failures.style ?? 0,
+            appRemoteRepository: failures.remoteMismatch ? 'wrong-owner/unrelated-app' : null,
+        })
+    );
     for (const command of ['git', 'gh', 'brew']) fs.writeFileSync(path.join(bin, command), wrapper, { mode: 0o755 });
-    const publish = (...args) => spawnSync(process.execPath, [path.join(app, 'scripts/publish.mjs'), ...args], {
-        cwd: app, env: { ...env, PATH: `${bin}${path.delimiter}${process.env.PATH ?? ''}` },
-        encoding: 'utf8', timeout: 60_000, maxBuffer: 8 * 1024 ** 2,
-    });
+    const publish = (...args) =>
+        spawnSync(process.execPath, [path.join(app, 'scripts/publish.mjs'), ...args], {
+            cwd: app,
+            env: { ...env, PATH: `${bin}${path.delimiter}${process.env.PATH ?? ''}` },
+            encoding: 'utf8',
+            timeout: 60_000,
+            maxBuffer: 8 * 1024 ** 2,
+        });
     return {
-        base, app, tap, appRemote, tapRemote, initialApp, initialTap, git, publish,
+        base,
+        app,
+        tap,
+        appRemote,
+        tapRemote,
+        initialApp,
+        initialTap,
+        git,
+        publish,
         service: () => JSON.parse(fs.readFileSync(path.join(base, 'service.json'), 'utf8')),
-        commands: () => fs.readFileSync(path.join(base, 'commands.jsonl'), 'utf8').trim().split('\n').map(line => JSON.parse(line)),
-        count: label => fs.existsSync(path.join(base, `${label}.log`))
-            ? fs.readFileSync(path.join(base, `${label}.log`), 'utf8').split('ran').length - 1 : 0,
+        commands: () =>
+            fs
+                .readFileSync(path.join(base, 'commands.jsonl'), 'utf8')
+                .trim()
+                .split('\n')
+                .map(line => JSON.parse(line)),
+        count: label =>
+            fs.existsSync(path.join(base, `${label}.log`))
+                ? fs.readFileSync(path.join(base, `${label}.log`), 'utf8').split('ran').length - 1
+                : 0,
     };
 }
 
@@ -226,7 +281,9 @@ function assertUnpublished(fixture) {
     assert.ok(!fs.existsSync(path.join(app, '.publish.lock')));
     assert.ok(!fs.existsSync(path.join(tap, '.publish.lock')));
     assert.equal(git(tap, ['diff', '--cached', '--name-only']), 'unrelated.md');
-    assert.ok(fixture.commands().every(item => item.command !== 'git' || !['commit', 'push', 'tag'].includes(item.args[0])));
+    assert.ok(
+        fixture.commands().every(item => item.command !== 'git' || !['commit', 'push', 'tag'].includes(item.args[0]))
+    );
 }
 
 function assertPublished(fixture) {
@@ -260,56 +317,89 @@ function assertPublished(fixture) {
     assert.equal(fixture.count('build'), 1);
 }
 
-test('publish commits and pushes source, verifies release, updates only its tap files, then cleans', { timeout: 90_000 }, t => {
-    const fixture = makeFixture(t);
-    assertSuccess(fixture.publish());
-    assertPublished(fixture);
-    const gh = fixture.commands().filter(item => item.command === 'gh');
-    const created = gh.findIndex(item => item.args[0] === 'release' && item.args[1] === 'create');
-    const uploaded = gh.findIndex(item => item.args[0] === 'release' && item.args[1] === 'upload');
-    const published = gh.findIndex(item => item.args[0] === 'release' && item.args[1] === 'edit');
-    assert.ok(created >= 0 && uploaded > created && published > uploaded);
-});
+test(
+    'publish commits and pushes source, verifies release, updates only its tap files, then cleans',
+    { timeout: 90_000 },
+    t => {
+        const fixture = makeFixture(t);
+        assertSuccess(fixture.publish());
+        assertPublished(fixture);
+        const gh = fixture.commands().filter(item => item.command === 'gh');
+        const created = gh.findIndex(item => item.args[0] === 'release' && item.args[1] === 'create');
+        const uploaded = gh.findIndex(item => item.args[0] === 'release' && item.args[1] === 'upload');
+        const published = gh.findIndex(item => item.args[0] === 'release' && item.args[1] === 'edit');
+        assert.ok(created >= 0 && uploaded > created && published > uploaded);
+    }
+);
 
-test('failed upload retains the draft and local artifact; resume skips checks and rebuilding', { timeout: 90_000 }, t => {
-    const fixture = makeFixture(t, { upload: 1 });
-    const failed = fixture.publish();
-    assert.ifError(failed.error);
-    assert.notEqual(failed.status, 0, failed.stdout);
-    assert.match(failed.stderr, /simulated upload failure/);
-    assert.equal(fixture.service().release.draft, true);
-    assert.equal(fixture.service().release.assets.length, 0);
-    assert.ok(fixture.commands().some(item => item.command === 'gh' && item.releaseDraft === true
-        && item.args.includes('repos/test-owner/test-app/releases?per_page=100') && item.args.includes('--slurp')));
-    assert.ok(fs.existsSync(path.join(fixture.app, '.publish-state.json')));
-    assert.equal(fs.readFileSync(path.join(fixture.app, 'dist', artifactName), 'utf8'), artifactContents);
-    assert.equal(fixture.git(fixture.base, ['--git-dir', fixture.tapRemote, 'rev-parse', 'refs/heads/main']), fixture.initialTap);
-    assertSuccess(fixture.publish('--resume'));
-    assertPublished(fixture);
-    const draftListings = fixture.commands().filter(item => item.command === 'gh' && item.releaseDraft === true
-        && item.args.includes('repos/test-owner/test-app/releases?per_page=100'));
-    assert.ok(draftListings.length >= 2, 'The same draft must be rediscovered after failure and on resume.');
-    assert.equal(fixture.commands().filter(item => item.command === 'gh' && item.args[1] === 'create').length, 1);
-});
+test(
+    'failed upload retains the draft and local artifact; resume skips checks and rebuilding',
+    { timeout: 90_000 },
+    t => {
+        const fixture = makeFixture(t, { upload: 1 });
+        const failed = fixture.publish();
+        assert.ifError(failed.error);
+        assert.notEqual(failed.status, 0, failed.stdout);
+        assert.match(failed.stderr, /simulated upload failure/);
+        assert.equal(fixture.service().release.draft, true);
+        assert.equal(fixture.service().release.assets.length, 0);
+        assert.ok(
+            fixture
+                .commands()
+                .some(
+                    item =>
+                        item.command === 'gh' &&
+                        item.releaseDraft === true &&
+                        item.args.includes('repos/test-owner/test-app/releases?per_page=100') &&
+                        item.args.includes('--slurp')
+                )
+        );
+        assert.ok(fs.existsSync(path.join(fixture.app, '.publish-state.json')));
+        assert.equal(fs.readFileSync(path.join(fixture.app, 'dist', artifactName), 'utf8'), artifactContents);
+        assert.equal(
+            fixture.git(fixture.base, ['--git-dir', fixture.tapRemote, 'rev-parse', 'refs/heads/main']),
+            fixture.initialTap
+        );
+        assertSuccess(fixture.publish('--resume'));
+        assertPublished(fixture);
+        const draftListings = fixture
+            .commands()
+            .filter(
+                item =>
+                    item.command === 'gh' &&
+                    item.releaseDraft === true &&
+                    item.args.includes('repos/test-owner/test-app/releases?per_page=100')
+            );
+        assert.ok(draftListings.length >= 2, 'The same draft must be rediscovered after failure and on resume.');
+        assert.equal(fixture.commands().filter(item => item.command === 'gh' && item.args[1] === 'create').length, 1);
+    }
+);
 
-test('failed tap push resumes its exact pending cask commit without re-uploading the release', { timeout: 90_000 }, t => {
-    const fixture = makeFixture(t, { tapPush: 1 });
-    const failed = fixture.publish();
-    assert.ifError(failed.error);
-    assert.notEqual(failed.status, 0, failed.stdout);
-    assert.match(failed.stderr, /simulated tap push failure/);
-    assert.equal(fixture.service().release.draft, false);
-    assert.equal(fixture.service().release.assets.length, 1);
-    const pendingTapCommit = fixture.git(fixture.tap, ['rev-parse', 'HEAD']);
-    assert.notEqual(pendingTapCommit, fixture.initialTap);
-    assert.equal(fixture.git(fixture.base, ['--git-dir', fixture.tapRemote, 'rev-parse', 'refs/heads/main']), fixture.initialTap);
-    assert.ok(fs.existsSync(path.join(fixture.app, 'dist', artifactName)));
-    assert.ok(fs.existsSync(path.join(fixture.app, '.publish-state.json')));
-    assertSuccess(fixture.publish('--resume'));
-    assertPublished(fixture);
-    assert.equal(fixture.git(fixture.tap, ['rev-parse', 'HEAD']), pendingTapCommit);
-    assert.equal(fixture.commands().filter(item => item.command === 'gh' && item.args[1] === 'upload').length, 1);
-});
+test(
+    'failed tap push resumes its exact pending cask commit without re-uploading the release',
+    { timeout: 90_000 },
+    t => {
+        const fixture = makeFixture(t, { tapPush: 1 });
+        const failed = fixture.publish();
+        assert.ifError(failed.error);
+        assert.notEqual(failed.status, 0, failed.stdout);
+        assert.match(failed.stderr, /simulated tap push failure/);
+        assert.equal(fixture.service().release.draft, false);
+        assert.equal(fixture.service().release.assets.length, 1);
+        const pendingTapCommit = fixture.git(fixture.tap, ['rev-parse', 'HEAD']);
+        assert.notEqual(pendingTapCommit, fixture.initialTap);
+        assert.equal(
+            fixture.git(fixture.base, ['--git-dir', fixture.tapRemote, 'rev-parse', 'refs/heads/main']),
+            fixture.initialTap
+        );
+        assert.ok(fs.existsSync(path.join(fixture.app, 'dist', artifactName)));
+        assert.ok(fs.existsSync(path.join(fixture.app, '.publish-state.json')));
+        assertSuccess(fixture.publish('--resume'));
+        assertPublished(fixture);
+        assert.equal(fixture.git(fixture.tap, ['rev-parse', 'HEAD']), pendingTapCommit);
+        assert.equal(fixture.commands().filter(item => item.command === 'gh' && item.args[1] === 'upload').length, 1);
+    }
+);
 
 test('dry-run keeps source, staged tap changes and artifacts and never invokes gh or brew', { timeout: 90_000 }, t => {
     const fixture = makeFixture(t);

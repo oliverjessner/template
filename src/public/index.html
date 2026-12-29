@@ -1,17 +1,84 @@
 <!doctype html>
 <html lang="en">
     <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
         <title>Template</title>
-        <link rel="icon" href="data:,">
-        <link rel="stylesheet" href="./vendor/oj-designsystem/styles.css">
+        <link rel="icon" href="./vendor/app-icon.svg" type="image/svg+xml" />
+        <script src="./vendor/oli-designsystem/theme-init.js"></script>
+        <link rel="stylesheet" href="./vendor/oli-designsystem/styles.css" />
+        <link rel="stylesheet" href="./assets/app.css" />
         <script type="module" src="./assets/js/app.js"></script>
     </head>
     <body class="oj-app">
-        <main class="oj-panel oj-stack">
-            <h1 class="oj-heading-2">Template</h1>
-            <p id="welcome"></p>
+        <aside class="oj-sidebar" data-oj-sidebar>
+            <div class="oj-sidebar-brand">
+                <img src="./vendor/app-icon.svg" width="32" height="32" alt="" />
+                <span data-app-name></span>
+            </div>
+            <nav class="oj-sidebar-nav" data-label="navigation">
+                <a class="oj-nav-link" href="#overview">
+                    <i class="fa-solid fa-house" aria-hidden="true"></i>
+                    <span data-i18n="overview"></span>
+                </a>
+            </nav>
+            <div class="oj-sidebar-footer">
+                <a class="oj-nav-link" href="#settings">
+                    <i class="fa-solid fa-gear" aria-hidden="true"></i>
+                    <span data-i18n="settings"></span>
+                </a>
+                <button class="oj-nav-link" type="button" data-oj-sidebar-toggle>
+                    <i class="fa-solid fa-angles-left" aria-hidden="true"></i>
+                    <span class="oj-sidebar-collapse-label" data-i18n="collapse"></span>
+                    <span class="oj-sidebar-expand-label" data-i18n="expand"></span>
+                </button>
+            </div>
+        </aside>
+        <main tabindex="-1">
+            <section id="overview" aria-labelledby="overview-title" hidden>
+                <header class="oj-section-header">
+                    <h1 id="overview-title" class="oj-heading-2" data-i18n="overview"></h1>
+                    <button
+                        class="oj-icon-button oj-theme-toggle"
+                        type="button"
+                        data-oj-theme-toggle
+                        data-label="darkTheme"
+                    >
+                        <i class="fa-solid fa-sun" data-oj-theme-icon="light" aria-hidden="true"></i>
+                        <i class="fa-solid fa-moon" data-oj-theme-icon="dark" aria-hidden="true"></i>
+                    </button>
+                </header>
+                <div class="oj-panel identity">
+                    <div class="oj-stack">
+                        <h2 class="oj-heading-1" data-app-name></h2>
+                        <p class="oj-text oj-muted" id="version"></p>
+                    </div>
+                    <img src="./vendor/app-icon.svg" width="88" height="88" alt="" />
+                </div>
+                <div class="oj-panel oj-stack">
+                    <dl class="preferences">
+                        <div>
+                            <dt>
+                                <i class="fa-solid fa-language" aria-hidden="true"></i
+                                ><span data-i18n="language"></span>
+                            </dt>
+                            <dd data-i18n="activeLanguage"></dd>
+                        </div>
+                        <div>
+                            <dt>
+                                <i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i
+                                ><span data-i18n="theme"></span>
+                            </dt>
+                            <dd id="theme"></dd>
+                        </div>
+                    </dl>
+                    <a class="oj-button oj-button-secondary" href="#settings">
+                        <span data-i18n="openSettings"></span>
+                        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                    </a>
+                </div>
+            </section>
+            <div id="settings" hidden></div>
         </main>
     </body>
 </html>
