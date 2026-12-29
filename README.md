@@ -1,52 +1,41 @@
-# template
+# Template
 
-A desktop starter using Tauri 2, oj-designsystem, sqlite3 and i18next.
+Start a new desktop app with the same foundation as the four oli apps.
+The starter opens with an overview and settings for language and appearance.
+You can also inspect the app identity from the command line or an MCP client.
 
-## Bootstrapping with Codex
+## Start a new app
 
-Keep [AGENTS.md](AGENTS.md) at the root of each new app repository, together with
-its referenced guides. Start a new Codex session in that repository so it discovers
-the app's instructions. The guide requires Tauri 2, multilingual UI through
-i18next and oj-designsystem, and distinguishes implemented starter code from
-reserved commands that the app still needs to complete.
+Create a fresh repository from this template and open its checkout. Use the Node
+version in [.node-version](.node-version) and install the
+[Tauri prerequisites](https://v2.tauri.app/start/prerequisites/) for your platform.
 
-For UI examples, check the [live OJ Storybook](https://oliverjessner.at/designsystem/).
-Use the documentation shipped with the installed package for version-specific APIs.
+```sh
+npm run bootstrap -- --name "My App" --repo oliverjessner/MyApp
+npm ci
+npm run dev
+```
 
-## Getting started
+[Bootstrap options and development commands](docs/DEVELOPMENT.md) cover the
+dry run, local preview, versions, tests and native builds. Replace
+[src/app-icon.svg](src/app-icon.svg) with your icon and adapt the starter
+views to the new product. Keep [AGENTS.md](AGENTS.md) in the app repository.
 
-Install Node.js 22.12 or later and the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/) for your platform. Run `npm ci` to install the pinned packages, copy local UI assets and generate icons. Use `npm run dev` to launch the desktop window and `npm run test:unit` for the Node tests. Commit both lockfiles when updating dependencies.
+## Interfaces
 
-- Tauri serves `src/public` directly. Change the product name, window title and identifier in `src-tauri/tauri.conf.json` before shipping a new app.
-- The frontend loads oj-designsystem and i18next locally. German and English strings live in `src/public/assets/js/app.js`. Other locales fall back to English.
-- Use `sqlite3` in the Node backend. The test suite checks the native binding with an in-memory database. The starter does not launch a Node sidecar or create an application database.
-- Replace `src/app-icon.svg` and run `npm run sync:icons` to regenerate the desktop icons.
+- [Command line](docs/CLI.md)
+- [Local preview API](docs/API.md)
+- [Read-only MCP server](docs/MCP.md)
 
-The shared command list also reserves app-specific entry points. Implement the server, CLI, MCP tools, screenshots and remaining checks when creating an app.
+## Product images and releases
 
-## Publishing
-
-Configure the GitHub release, Homebrew cask and cleanup workflow once for the next app. See [Publishing an app](docs/PUBLISHING.md) for setup and commands.
-
-## Screenshot tooling
-
-See the [screenshot script guidelines](docs/SCREENSHOT_GUIDELINES.md) for the agent brief and conventions for reproducible product images.
+Use the [screenshot commands](docs/SCREENSHOTS.md) to generate an overview
+and settings image from the running frontend. Review the
+[publishing guide](docs/PUBLISHING.md) before configuring your first release.
 
 ## Changelog
 
-You can find the changelog [here](docs/changelog.md)
-
-## CLI
-
-See the CLI [documentation](/docs/CLI.md) for resources, actions, options, and examples.
-
-## API
-
-See the API [documentation](/docs/API.md) for resources, actions, options, and examples.
-
-## MCP
-
-See the MCP [documentation](/docs/MCP.md) for resources, actions, options, and examples.
+See the [changelog](docs/changelog.md) for release notes and changes.
 
 ## License
 

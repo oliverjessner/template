@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import { promisify } from 'node:util';
-import sqlite3 from 'sqlite3';
+import sqlite3 from '@vscode/sqlite3';
 import { createInstance } from 'i18next';
 import { isTauri } from '@tauri-apps/api/core';
 
@@ -24,8 +24,8 @@ test('the installed design system and translations are available to the Tauri fr
     const frontend = 'src-tauri/' + config.build.frontendDist + '/';
     assert.equal(typeof isTauri, 'function');
     for (const [asset, source] of [
-        ['oj-designsystem/index.js', 'oj-designsystem/dist/index.js'],
-        ['oj-designsystem/styles.css', 'oj-designsystem/dist/styles.css'],
+        ['oli-designsystem/index.js', 'oli-designsystem/dist/index.js'],
+        ['oli-designsystem/styles.css', 'oli-designsystem/dist/styles.css'],
         ['i18next/index.js', 'i18next/dist/esm/i18next.js'],
     ]) {
         assert.equal(await read(frontend + 'vendor/' + asset), await read('node_modules/' + source));

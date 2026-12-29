@@ -29,3 +29,6 @@ src-tauri/icons/
 src-tauri/gen/
 *.sqlite-shm
 *.sqlite-wal
+test-results/
+playwright-report/
+src/public/assets/js/identity.js

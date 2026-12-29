@@ -4,16 +4,35 @@
     "identifier": "at.oliverjessner.template",
     "version": "../package.json",
     "build": {
-        "frontendDist": "../src/public"
+        "frontendDist": "../src/public",
+        "beforeDevCommand": {
+            "script": "npm run prepare:app",
+            "wait": true
+        },
+        "beforeBuildCommand": "npm run prepare:app"
     },
     "app": {
-        "windows": [{ "title": "Template", "width": 1000, "height": 720 }],
+        "windows": [
+            {
+                "label": "main",
+                "title": "Template",
+                "width": 1200,
+                "height": 800,
+                "minWidth": 720,
+                "minHeight": 580,
+                "center": true
+            }
+        ],
         "security": {
-            "csp": "default-src 'self'; connect-src 'self' ipc: http://ipc.localhost; img-src 'self' data:; style-src 'self' 'unsafe-inline'"
+            "csp": "default-src 'self'; connect-src 'self' ipc: http://ipc.localhost; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'"
         }
     },
     "bundle": {
         "active": true,
-        "icon": ["icons/icon.png", "icons/icon.icns", "icons/icon.ico"]
+        "icon": [
+            "icons/icon.png",
+            "icons/icon.icns",
+            "icons/icon.ico"
+        ]
     }
 }

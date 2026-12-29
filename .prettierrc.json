@@ -1,0 +1,21 @@
+{
+    "tabWidth": 4,
+    "printWidth": 120,
+    "singleQuote": true,
+    "trailingComma": "es5",
+    "arrowParens": "avoid",
+    "overrides": [
+        {
+            "files": ["*.md", "*.yml", "*.yaml"],
+            "options": {
+                "tabWidth": 2
+            }
+        },
+        {
+            "files": ["publish.config.json", "src-tauri/tauri.conf.json"],
+            "options": {
+                "parser": "json-stringify"
+            }
+        }
+    ]
+}

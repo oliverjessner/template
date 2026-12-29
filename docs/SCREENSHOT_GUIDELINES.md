@@ -2,7 +2,7 @@
 
 Erstelle für die jeweilige App einen reproduzierbaren Screenshot-Ablauf für README, GitHub und Produktseiten. Verwende die echte Oberfläche und vorhandene Projektkonventionen. Implementiere bei einem entsprechenden Auftrag das vollständige Skript, seine benötigten Daten und die Dokumentation.
 
-Diese Datei ist eine Anleitung für spätere Agents. Das Template enthält eine minimale Tauri-2-Begrüßungsansicht und reservierte npm-Scripts für Screenshots. `scripts/screenshots.mjs`, passende Motive und ein Capture-Ablauf sind noch nicht implementiert.
+Diese Datei ist eine Anleitung für spätere Agents. Das Template enthält in `scripts/screenshots.mjs` einen Playwright-Ablauf für die Übersicht und die Einstellungen. Passe die Motive und die [Screenshot-Dokumentation](SCREENSHOTS.md) an die neue App an.
 
 ## 1. Projekt kurz prüfen
 
@@ -15,26 +15,26 @@ Lies zuerst `package.json`, die README, vorhandene Screenshot-Skripte und die ta
 - Wo liegen bisherige Produktbilder und welche Dateinamen verwendet das README?
 - Welche Ausgabeordner sind ignoriert, welche löscht der Publish-Cleanup?
 
-Erweitere vorhandene Abläufe. Übernimm keine Ports, Routen, Selektoren, Bridge-Kommandos oder App-Namen ungeprüft aus einem anderen Projekt. Das Template allein liefert dafür noch keine Implementierung.
+Erweitere vorhandene Abläufe. Übernimm keine Ports, Routen, Selektoren, Bridge-Kommandos oder App-Namen ungeprüft aus einem anderen Projekt.
 
 ## 2. Dateien und Befehle
 
 Wenn das Zielprojekt noch keine eigenen Konventionen hat, verwende:
 
-| Zweck | Standard |
-| --- | --- |
-| Capture-Einstiegspunkt | `scripts/screenshots.mjs` |
-| Getrennte Daten-/Bridge-Fixtures, falls benötigt | `scripts/screenshot-fixtures.mjs` |
-| Versionierte Fixture-Daten | `tests/fixtures/screenshot-data/` |
-| Finale Produktbilder | `src/public/assets/images/mockups/` |
-| Temporäre Rohbilder und Diagnoseausgabe | `screenshots/` |
-| App-spezifische Anleitung und Motivliste | `docs/SCREENSHOTS.md` |
+| Zweck                                            | Standard                            |
+| ------------------------------------------------ | ----------------------------------- |
+| Capture-Einstiegspunkt                           | `scripts/screenshots.mjs`           |
+| Getrennte Daten-/Bridge-Fixtures, falls benötigt | `scripts/screenshot-fixtures.mjs`   |
+| Versionierte Fixture-Daten                       | `tests/fixtures/screenshot-data/`   |
+| Finale Produktbilder                             | `src/public/assets/images/mockups/` |
+| Temporäre Rohbilder und Diagnoseausgabe          | `screenshots/`                      |
+| App-spezifische Anleitung und Motivliste         | `docs/SCREENSHOTS.md`               |
 
 Die Endung `.mjs` funktioniert unabhängig vom CommonJS-/ESM-Modus des App-Pakets. Nutze das vorhandene Testverzeichnis, falls es anders heißt.
 
 **Die aktuelle `.gitignore` enthält `screenshots/` ohne führenden Slash. Dadurch sind auch gleichnamige Unterordner ignoriert.** Lege finale Bilder und versionierte Fixtures nicht in einem solchen Ordner ab. Prüfe den tatsächlichen Git-Ignore-Status, bevor du neue README-Bilder als veröffentlichbar meldest.
 
-Das npm-Script ist bereits reserviert. Implementiere die referenzierte Datei und halte den Einstieg konsistent:
+Das npm-Script steht bereits zur Verfügung. Behalte den Einstieg bei:
 
 ```json
 "screenshots": "node scripts/screenshots.mjs"
@@ -42,12 +42,12 @@ Das npm-Script ist bereits reserviert. Implementiere die referenzierte Datei und
 
 Implementiere folgenden CLI-Vertrag:
 
-| Aufruf | Verhalten |
-| --- | --- |
-| `npm run screenshots` | Alle definierten Motive erzeugen. |
-| `npm run screenshots -- --list` | Motiv-IDs und Zieldateien auflisten, ohne Browser oder Server zu starten. |
+| Aufruf                                   | Verhalten                                                                                       |
+| ---------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `npm run screenshots`                    | Alle definierten Motive erzeugen.                                                               |
+| `npm run screenshots -- --list`          | Motiv-IDs und Zieldateien auflisten, ohne Browser oder Server zu starten.                       |
 | `npm run screenshots -- --only overview` | Nur das Motiv mit dieser ID erzeugen. `overview` durch eine tatsächlich definierte ID ersetzen. |
-| `npm run screenshots -- --help` | Optionen, Voraussetzungen und Ausgabeordner anzeigen. |
+| `npm run screenshots -- --help`          | Optionen, Voraussetzungen und Ausgabeordner anzeigen.                                           |
 
 Unbekannte IDs und Optionen müssen vor dem Capture mit einem Fehler abbrechen. `--only` darf andere Motive nicht löschen oder neu schreiben. Ergänze Optionen wie `--base-url` oder eine Theme-Auswahl nur, wenn der konkrete Ablauf sie benötigt; dokumentiere dann deren tatsächliches Verhalten.
 

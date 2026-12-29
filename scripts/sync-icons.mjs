@@ -7,6 +7,6 @@ const cli = fileURLToPath(new URL('../node_modules/@tauri-apps/cli/tauri.js', im
 if (existsSync(cli) || process.env.npm_lifecycle_event !== 'postinstall') {
     execFileSync(process.execPath, [cli, 'icon', 'src/app-icon.svg', '--output', 'src-tauri/icons'], {
         cwd: new URL('../', import.meta.url),
-        stdio: 'pipe'
+        stdio: 'pipe',
     });
 }

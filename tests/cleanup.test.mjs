@@ -28,7 +28,8 @@ test('default cleanup previews generated output; apply removes only selected dir
     assert.deepEqual(preview, { removed: [], planned: ['dist', 'build'] });
     assert.equal(existsSync(output), true);
     assert.deepEqual(await cleanup({ root, paths: ['dist', 'build'], apply: true }), {
-        removed: ['dist', 'build'], planned: ['dist', 'build'],
+        removed: ['dist', 'build'],
+        planned: ['dist', 'build'],
     });
     assert.equal(existsSync(output), false);
     assert.equal(readFileSync(source, 'utf8'), 'source');
@@ -47,7 +48,17 @@ test('tracked files abort the entire operation before an earlier safe candidate 
 test('source paths, traversal, absolute paths and the checkout itself are never accepted', t => {
     const { root, file } = fixture(t);
     file('src/app.js');
-    for (const candidate of ['src', 'node_modules', '.', '', '../dist', 'dist/../src', '/tmp', 'dist//sub', 'dist\\sub']) {
+    for (const candidate of [
+        'src',
+        'node_modules',
+        '.',
+        '',
+        '../dist',
+        'dist/../src',
+        '/tmp',
+        'dist//sub',
+        'dist\\sub',
+    ]) {
         assert.throws(() => planCleanup(root, [candidate]), /relative path|allowed generated/);
     }
     assert.equal(existsSync(path.join(root, 'src/app.js')), true);
@@ -105,9 +116,15 @@ test('overlapping protected artifacts abort planning and deletion', async t => {
     const { root, file } = fixture(t);
     const artifact = file('dist/releases/App.dmg');
     const safe = file('coverage/report');
-    await assert.rejects(cleanup({
-        root, paths: ['coverage', 'dist'], protectedPaths: ['dist/releases/App.dmg'], apply: true,
-    }), /protected release artifact/);
+    await assert.rejects(
+        cleanup({
+            root,
+            paths: ['coverage', 'dist'],
+            protectedPaths: ['dist/releases/App.dmg'],
+            apply: true,
+        }),
+        /protected release artifact/
+    );
     assert.throws(() => planCleanup(root, ['dist/releases'], ['dist']), /protected release artifact/);
     assert.equal(existsSync(artifact), true);
     assert.equal(existsSync(safe), true);

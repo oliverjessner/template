@@ -1,7 +1,7 @@
 {
     "name": "template",
     "version": "0.0.1",
-    "description": "personal template repo",
+    "description": "Desktop app starter for the oli suite",
     "license": "MIT",
     "bin": {
         "template": "bin/cli.js",
@@ -20,15 +20,15 @@
         "url": "git+https://github.com/oliverjessner/template.git"
     },
     "type": "commonjs",
-    "main": "index.js",
     "scripts": {
+        "bootstrap": "node scripts/bootstrap.mjs",
         "postinstall": "npm run sync:design-system && node scripts/sync-icons.mjs",
         "dev": "tauri dev",
         "dev:web": "node --watch src/server/server.js",
         "start": "node src/server/server.js",
         "tauri": "tauri",
         "build": "tauri build",
-        "build:check": "cargo build --locked --manifest-path src-tauri/Cargo.toml",
+        "build:check": "npm run prepare:app && cargo build --locked --manifest-path src-tauri/Cargo.toml --bins",
         "cli": "node bin/cli.js",
         "mcp": "node bin/mcp.js",
         "sync:version": "node scripts/sync-version.mjs",
@@ -45,15 +45,15 @@
         "format:check:rust": "cargo fmt --manifest-path src-tauri/Cargo.toml --all -- --check",
         "check:versions": "node scripts/dev-checks.mjs versions",
         "check:syntax": "node scripts/dev-checks.mjs syntax",
-        "check:static": "npm run check:versions && npm run check:syntax && npm run lint && npm run format:check",
+        "check:static": "npm run check:docs && npm run check:js && npm run lint:rust && npm run format:check:rust",
         "check:fast": "npm run check:static && npm run test:unit",
         "check": "npm run check:static && npm test && npm run test:ui",
         "test": "npm run test:unit && npm run test:rust",
-        "test:unit": "node --test \"tests/**/*.test.mjs\"",
+        "test:unit": "node --test --test-timeout=45000 \"tests/**/*.test.mjs\"",
         "test:rust": "cargo test --locked --manifest-path src-tauri/Cargo.toml",
         "test:ui": "playwright test",
         "test:ui:install": "playwright install --with-deps chromium webkit",
-        "test:publish": "node --test tests/publish*.test.mjs tests/cleanup.test.mjs",
+        "test:publish": "node --test --test-timeout=45000 tests/publish*.test.mjs tests/cleanup.test.mjs",
         "screenshots": "node scripts/screenshots.mjs",
         "screenshots:list": "node scripts/screenshots.mjs --list",
         "screenshots:install": "playwright install chromium",
@@ -63,21 +63,43 @@
         "publish": "node scripts/publish.mjs",
         "publish:dry-run": "node scripts/publish.mjs --dry-run",
         "publish:resume": "node scripts/publish.mjs --resume",
-        "publish:brew": "node scripts/publish.mjs --homebrew-only"
+        "publish:brew": "node scripts/publish.mjs --homebrew-only",
+        "prepare:app": "npm run check:versions && npm run sync:design-system && npm run sync:icons",
+        "update:designsystem": "npm install oli-designsystem@latest --save-exact && npm run sync:design-system",
+        "check:docs": "node scripts/check-docs.mjs",
+        "check:js": "npm run check:versions && npm run check:syntax && npm run lint:js && npm run format:check:js",
+        "prestart": "npm run sync:design-system",
+        "predev:web": "npm run sync:design-system",
+        "pretest:ui": "npm run sync:design-system",
+        "prescreenshots": "npm run sync:design-system"
     },
     "engines": {
-        "node": ">=22.12.0"
+        "node": "^26.10.0"
     },
     "dependencies": {
         "@tauri-apps/api": "2.13.0",
-        "i18next": "27.2.13",
-        "oj-designsystem": "*",
-        "sqlite3": "6.0.1"
+        "@vscode/sqlite3": "5.1.14-vscode",
+        "i18next": "27.2.16",
+        "oli-designsystem": "1.1.0"
     },
     "devDependencies": {
-        "@tauri-apps/cli": "2.13.1"
+        "@eslint/js": "10.0.1",
+        "@playwright/test": "1.66.1",
+        "@tauri-apps/cli": "2.13.1",
+        "eslint": "10.17.0",
+        "globals": "17.15.1",
+        "htmlparser2": "12.0.0",
+        "marked": "18.4.4",
+        "prettier": "3.10.3",
+        "sharp": "0.35.6"
     },
     "allowScripts": {
-        "sqlite3": true
+        "@vscode/sqlite3": true
+    },
+    "private": true,
+    "overrides": {
+        "@vscode/sqlite3": {
+            "tar": "8.1.7"
+        }
     }
 }
